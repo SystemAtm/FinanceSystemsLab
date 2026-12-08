@@ -90,9 +90,10 @@ body{background-color:#F2F6FC;background-image:url("data:image/svg+xml,%3Csvg%20
 .dl-card{display:flex;flex-direction:column;background:#fff;border:1px solid #D6DEEA;border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .dl-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,27,45,.12)}
 .dl-thumb{position:relative;aspect-ratio:16/9;background:#061430;overflow:hidden}
-.dl-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.dl-thumb img{width:100%;height:100%;object-fit:cover;object-position:left center;display:block;transition:transform .4s}
+.dl-card:hover .dl-thumb img{transform:scale(1.04)}
 .dl-ph{width:100%;height:100%;display:grid;place-items:center;color:#7CC4FF;background:radial-gradient(400px 200px at 50% 0%,rgba(40,120,255,.45),transparent 70%),#061430}
-.dl-badge{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:6px;font:700 12px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+.dl-badge{position:absolute;left:12px;bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:5px 10px;border-radius:6px;font:700 12px 'IBM Plex Mono',monospace;letter-spacing:.06em}
 .dl-badge.free{background:#1F7A4D;color:#fff}
 .dl-badge.paid{background:#F2C46D;color:#0F1B2D}
 #dl-main .dl-badge{position:static;align-self:flex-start}
@@ -690,14 +691,21 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwgfbAplo0LwCfYaY6PvP0M
     note.hidden = true;
     grid.innerHTML = list.map(p => {
       const free = p.type === "free", vid = ytId(p.video);
+      const imgBase = "img/" + encodeURIComponent(p.id);
       return '<article class="dl-card"><div class="dl-thumb">' +
-        (vid ? '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg">' : PH) +
+        '<img loading="lazy" alt="" src="' + imgBase + '.jpg" data-alt="' + imgBase + '.png" data-yt="' + (vid || "") + '">' +
         '<span class="dl-badge ' + (free ? "free" : "paid") + '">' + T(free ? "GRATIS" : "PREMIUM") + '</span></div>' +
         '<div class="dl-body"><h3>' + esc(L(p, "name")) + '</h3><p>' + esc(L(p, "desc")) + '</p>' +
         '<div class="dl-foot"><span class="dl-price' + (free ? " free" : "") + '">' + (free ? T("Gratis") : money(p.price)) + '</span>' +
         '<span class="dl-acts">' + (vid ? '<a class="dl-link" href="https://www.youtube.com/watch?v=' + vid + '" target="_blank" rel="noopener">' + T("Ver video") + '</a>' : "") +
         '<button type="button" class="dl-btn' + (free ? "" : " paid") + '" data-id="' + esc(p.id) + '">' + T(free ? "Descargar gratis" : "Comprar") + '</button></span></div></div></article>';
     }).join("");
+    // Imagen: img/ID.jpg → img/ID.png → miniatura del video → ícono
+    grid.querySelectorAll(".dl-thumb img").forEach(im => im.addEventListener("error", function onErr() {
+      if (im.dataset.alt) { const a = im.dataset.alt; im.dataset.alt = ""; im.src = a; return; }
+      if (im.dataset.yt) { const y = im.dataset.yt; im.dataset.yt = ""; im.src = "https://i.ytimg.com/vi/" + y + "/hqdefault.jpg"; return; }
+      im.removeEventListener("error", onErr); im.insertAdjacentHTML("afterend", PH); im.remove();
+    }));
   }
 
   function load() {
