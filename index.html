@@ -75,6 +75,81 @@ body{background-color:#F2F6FC;background-image:url("data:image/svg+xml,%3Csvg%20
 .dv-tag::before,.dv-tag::after{content:"";width:7cqw;height:2px;background:linear-gradient(90deg,transparent,#3AB4FF)}
 .dv-tag::after{background:linear-gradient(90deg,#3AB4FF,transparent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ===== Descargas ===== */
+.dl{padding:88px 0 80px;font-family:'IBM Plex Sans',system-ui,sans-serif}
+.dl-wrap{max-width:1760px;margin:0 auto;padding:0 clamp(24px,4vw,64px);display:flex;flex-direction:column;gap:32px}
+.dl-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.dl-headtext{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.dl-kicker{font:600 14px 'IBM Plex Mono',monospace;color:#1652C8}
+.dl-head h2{margin:0;font-size:clamp(30px,3.6vw,42px);line-height:1.12;letter-spacing:-.01em;color:#0F1B2D}
+.dl-head p{margin:0;font-size:17px;line-height:1.6;color:#43506A}
+.dl-filters{display:inline-flex;padding:4px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #D6DEEA}
+.dl-filters button{min-height:42px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:#43506A;font:600 15px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.dl-filters button[aria-pressed="true"]{background:#1652C8;color:#fff}
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
+.dl-card{display:flex;flex-direction:column;background:#fff;border:1px solid #D6DEEA;border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.dl-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,27,45,.12)}
+.dl-thumb{position:relative;aspect-ratio:16/9;background:#061430;overflow:hidden}
+.dl-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.dl-ph{width:100%;height:100%;display:grid;place-items:center;color:#7CC4FF;background:radial-gradient(400px 200px at 50% 0%,rgba(40,120,255,.45),transparent 70%),#061430}
+.dl-badge{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:6px;font:700 12px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+.dl-badge.free{background:#1F7A4D;color:#fff}
+.dl-badge.paid{background:#F2C46D;color:#0F1B2D}
+#dl-main .dl-badge{position:static;align-self:flex-start}
+.dl-body{display:flex;flex-direction:column;gap:10px;padding:20px;flex-grow:1}
+.dl-body h3{margin:0;font-size:19px;line-height:1.3;color:#0F1B2D}
+.dl-body p{margin:0;font-size:15px;line-height:1.55;color:#43506A;flex-grow:1}
+.dl-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:8px}
+.dl-price{font-size:22px;font-weight:700;color:#0F1B2D}
+.dl-price.free{color:#1F7A4D}
+.dl-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dl-link{font-weight:600;font-size:14px}
+.dl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:0;border-radius:8px;background:#1F7A4D;color:#fff;font:600 15px 'IBM Plex Sans',sans-serif;cursor:pointer;text-decoration:none;transition:filter .15s}
+.dl-btn:hover{filter:brightness(1.08)}
+.dl-btn.paid{background:#1652C8}
+.dl-btn:disabled{opacity:.6;cursor:default}
+.dl-wide{width:100%}
+.dl-btn:focus-visible,.dl-filters button:focus-visible,.dl-x:focus-visible,.dl-ytbtn:focus-visible{outline:3px solid #F2C46D;outline-offset:2px}
+.dl-skel{min-height:380px;background:linear-gradient(90deg,#EEF3FB 25%,#F8FAFE 50%,#EEF3FB 75%);background-size:200% 100%;animation:dlsk 1.4s infinite linear}
+@keyframes dlsk{to{background-position:-200% 0}}
+.dl-note{margin:0;padding:28px;border-radius:12px;background:#fff;border:1px dashed #B7C3D6;text-align:center;color:#43506A;font-size:16px}
+dialog#dl-modal{padding:0;border:0;border-radius:16px;width:min(560px,94vw);max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(6,20,48,.45)}
+dialog#dl-modal::backdrop{background:rgba(6,20,48,.7);backdrop-filter:blur(3px)}
+.dl-m{position:relative;padding:28px;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#0F1B2D}
+#dl-main{display:flex;flex-direction:column;gap:14px}
+.dl-m h3{margin:0;font-size:22px;line-height:1.25;padding-right:40px}
+.dl-m-sub{margin:0;font-size:15px;line-height:1.5;color:#43506A}
+.dl-x{position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#EEF3FB;color:#0F1B2D;display:grid;place-items:center;cursor:pointer}
+.dl-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dl-fields label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.dl-fields .dl-full{grid-column:1/-1}
+.dl-fields input{min-height:44px;padding:0 12px;border:1px solid #B7C3D6;border-radius:8px;font:400 15px 'IBM Plex Sans',sans-serif}
+.dl-fields input:focus{outline:2px solid #1652C8;outline-offset:0;border-color:#1652C8}
+.dl-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.dl-subbox{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:#FFF4F2;border:1px solid #F1D3CE}
+.dl-subico{color:#B3261E;flex-shrink:0;display:grid}
+.dl-subtxt{display:flex;flex-direction:column;font-size:13px;line-height:1.4;color:#43506A;flex-grow:1}
+.dl-subtxt strong{color:#0F1B2D;font-size:14px}
+.dl-ytbtn{flex-shrink:0;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;background:#B3261E;color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.dl-ytbtn:hover{color:#fff;filter:brightness(1.1)}
+.dl-ytbtn.done{background:#1F7A4D}
+.dl-check{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45;color:#43506A;cursor:pointer}
+.dl-check input{width:20px;height:20px;margin:0;flex-shrink:0;accent-color:#1652C8}
+.dl-err{margin:0;padding:10px 12px;border-radius:8px;background:#FDECEA;color:#8C1D18;font-size:14px}
+.dl-total{display:flex;align-items:baseline;justify-content:space-between;padding:12px 0;border-top:1px solid #D6DEEA;font-size:15px;color:#43506A}
+.dl-total strong{font-size:24px;color:#0F1B2D}
+#dl-pp{min-height:50px}
+.dl-small{margin:4px 0 0;font-size:13px;line-height:1.45;color:#5A6577}
+.dl-busy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(255,255,255,.92);font-weight:600;z-index:5}
+.dl-busy[hidden]{display:none}
+.dl-spin{width:38px;height:38px;border-radius:50%;border:4px solid #D6DEEA;border-top-color:#1652C8;animation:dlspin .8s linear infinite}
+@keyframes dlspin{to{transform:rotate(360deg)}}
+.dl-done{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:16px 0 4px}
+.dl-done[hidden]{display:none}
+.dl-done-ico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#E3F4EA;color:#1F7A4D}
+.dl-done p{margin:0;font-size:15px;line-height:1.55;color:#43506A;max-width:420px}
+@media (max-width:560px){.dl-fields{grid-template-columns:1fr}.dl-subbox{flex-wrap:wrap}.dl-subico{display:none}.dl-ytbtn{width:100%;justify-content:center}.dl-m{padding:22px}}
+@media (prefers-reduced-motion:reduce){.dl-card,.dl-skel,.dl-spin{transition:none;animation:none}}
 /* ===== Catálogo 3D ===== */
 .cat{--w:clamp(250px,44vw,560px);background:#06132E;color:#EEF3FB;padding:88px 0 72px;overflow:hidden;font-family:'IBM Plex Sans',system-ui,sans-serif}
 .cat-head{max-width:1760px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
@@ -143,6 +218,7 @@ dialog#player::backdrop{background:rgba(5,10,8,.85);backdrop-filter:blur(4px)}
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px">
 <a href="#catalogo" data-tab="productos" style="text-decoration: none; color: #C9D8F2">Productos</a>
 <a href="#catalogo" data-tab="tutoriales" style="text-decoration: none; color: #C9D8F2">Tutoriales</a>
+<a href="#descargas" style="text-decoration: none; color: #C9D8F2">Descargas</a>
 <a href="#servicios" style="text-decoration: none; color: #C9D8F2">A medida</a>
 <a href="#contacto" style="text-decoration: none; color: #C9D8F2">Contacto</a>
 <div class="lang-switch" role="group" aria-label="Idioma"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
@@ -244,10 +320,66 @@ Suscríbete</a>
 </div>
 </dialog>
 
+<section id="descargas" class="dl" aria-labelledby="dl-title">
+<div class="dl-wrap">
+<div class="dl-head">
+<div class="dl-headtext">
+<span class="dl-kicker">02 · Descargas</span>
+<h2 id="dl-title">Descarga nuestros sistemas</h2>
+<p>Archivos de Excel VBA listos para usar. Los gratuitos te llegan al correo al registrarte; los premium, apenas completes tu pago con PayPal.</p>
+</div>
+<div class="dl-filters" role="group" aria-label="Filtrar descargas">
+<button type="button" data-f="all" aria-pressed="true">Todos</button>
+<button type="button" data-f="free" aria-pressed="false">Gratis</button>
+<button type="button" data-f="paid" aria-pressed="false">Premium</button>
+</div>
+</div>
+<div class="dl-grid" id="dl-grid" aria-live="polite"></div>
+<p class="dl-note" id="dl-note" hidden></p>
+</div>
+</section>
+
+<dialog id="dl-modal" aria-labelledby="dl-m-title">
+<form class="dl-m" id="dl-form" novalidate>
+<button type="button" class="dl-x" id="dl-close" aria-label="Cerrar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div id="dl-main">
+<span class="dl-badge free" id="dl-m-badge">GRATIS</span>
+<h3 id="dl-m-title">…</h3>
+<p class="dl-m-sub" id="dl-m-sub"></p>
+<div class="dl-fields">
+<label>Nombre<input id="dl-name" type="text" autocomplete="name" maxlength="80" required></label>
+<label>Correo<input id="dl-email" type="email" autocomplete="email" maxlength="120" required></label>
+<label class="dl-full">País<input id="dl-country" type="text" autocomplete="country-name" maxlength="60" placeholder="Ej.: Perú"></label>
+<input class="dl-hp" id="dl-web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+</div>
+<div class="dl-subbox">
+<span class="dl-subico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"></path><path d="M9.8 15.1 15.5 12 9.8 8.9z" fill="#FFFFFF"></path></svg></span>
+<span class="dl-subtxt"><strong>¿Ya estás suscrito al canal?</strong><span>Suscríbete a CODE for FINANCES y recibe cada tutorial nuevo.</span></span>
+<a class="dl-ytbtn" id="dl-subscribe" href="https://www.youtube.com/@Angel-Excel-Finance?sub_confirmation=1" target="_blank" rel="noopener">Suscribirme</a>
+</div>
+<label class="dl-check"><input type="checkbox" id="dl-consent"><span>Acepto recibir el archivo y novedades de Finance Systems Lab en mi correo. Puedo darme de baja cuando quiera.</span></label>
+<p class="dl-err" id="dl-err" role="alert" hidden></p>
+<div id="dl-free-actions"><button type="submit" class="dl-btn dl-wide" id="dl-submit">Enviarme el archivo</button></div>
+<div id="dl-paid-actions" hidden>
+<div class="dl-total"><span>Total</span><strong id="dl-m-price">US$ 0</strong></div>
+<div id="dl-pp"></div>
+<p class="dl-small">Pago seguro con PayPal o tarjeta. Al completar el pago te enviamos el archivo a tu correo.</p>
+</div>
+<div class="dl-busy" id="dl-busy" hidden><span class="dl-spin" aria-hidden="true"></span><span id="dl-busy-t">Confirmando tu pago…</span></div>
+</div>
+<div class="dl-done" id="dl-done" hidden>
+<span class="dl-done-ico" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h3>¡Listo!</h3>
+<p id="dl-done-p"></p>
+<button type="button" class="dl-btn" id="dl-done-close">Cerrar</button>
+</div>
+</form>
+</dialog>
+
 <section id="servicios" style="background: #06132E; color: #EEF3FB">
 <div style="max-width: 1760px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7CC4FF; font-weight: 600">02 · A medida</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7CC4FF; font-weight: 600">03 · A medida</span>
 <h2 style="margin: 0; font-size: 38px; line-height: 1.15; letter-spacing: -0.01em">¿Necesitas algo específico para tu empresa?</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B6C6DE">Desarrollo macros y automatizaciones a la medida de tu proceso. Cuéntame qué haces a mano hoy y lo convertimos en un botón.</p>
 </div>
@@ -278,7 +410,7 @@ Suscríbete</a>
 
 <section id="contacto" style="max-width: 1760px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #1652C8; font-weight: 600">03 · Contacto</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #1652C8; font-weight: 600">04 · Contacto</span>
 <h2 style="margin: 0; font-size: 38px; line-height: 1.15; letter-spacing: -0.01em">Escríbeme</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #43506A">Para comprar un sistema, pedir un desarrollo o proponer el tema de un próximo video. Te respondemos por WhatsApp, estés donde estés.</p>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; padding-top: 8px">
@@ -320,7 +452,7 @@ Suscríbete</a>
 <script>
 // =============== IDIOMAS / LANGUAGES ===============
 (function () {
-  var EN = {"Canal: CODE for FINANCES": "Channel: CODE for FINANCES", "Productos": "Products", "Tutoriales": "Tutorials", "A medida": "Custom", "Contacto": "Contact", "Suscríbete": "Subscribe", "Lenguajes": "Languages", "Bases de datos": "Databases", "Sistemas financieros": "Financial systems", "En Finance Systems Lab desarrollamos sistemas financieros para": "At Finance Systems Lab we build financial systems for", "cualquier modelo de negocio": "any business model", ". Somos expertos en analizar tu proceso manual y automatizarlo, con la tecnología justa para la etapa en la que está tu empresa.": ". We specialize in analyzing your manual processes and automating them, using the right technology for the stage your business is in.", "Si estás empezando": "If you're just starting", "Prototipos en VBA Excel y Google Sheets + Apps Script": "Prototypes in VBA Excel and Google Sheets + Apps Script", "Bajo costo y listos rápido. Ideales para pequeños negocios que necesitan orden desde el día uno.": "Low cost and quick to deploy. Ideal for small businesses that need order from day one.", "Si ya estás creciendo": "If you're already growing", "Sistemas robustos con bases de datos": "Robust database-driven systems", "Para medianas y grandes empresas, con lenguajes de alto nivel y a la medida de tu operación.": "For medium and large companies, built with high-level languages and tailored to your operations.", "Y en nuestro canal de YouTube": "And on our YouTube channel", "compartimos lo que sabemos de programación en VBA Excel con tutoriales": "we share our VBA Excel programming know-how through tutorials that are", "100% gratuitos": "100% free", "Ver productos": "View products", "Ver tutoriales": "View tutorials", "15,6 K": "15.6K", "suscriptores": "subscribers", "tutoriales": "tutorials", "países con clientes": "countries with clients", "01 · Catálogo": "01 · Catalog", "Explora lo que construimos": "Explore what we build", "Desliza, usa las flechas o toca una tarjeta. La del centro se reproduce aquí mismo.": "Swipe, use the arrows or tap a card. The one in the center plays right here.", "DEMO GRATIS": "FREE DEMO", "Demo gratis": "Free demo", "Producto": "Product", "Tutorial": "Tutorial", "Ver en YouTube": "Watch on YouTube", "Probar demo": "Try demo", "Lo quiero": "I want it", "Ver video": "Watch video", "Ver tutorial": "Watch tutorial", "Abrir en YouTube": "Open on YouTube", "Cargando…": "Loading…", "02 · A medida": "02 · Custom development", "¿Necesitas algo específico para tu empresa?": "Need something specific for your business?", "Desarrollo macros y automatizaciones a la medida de tu proceso. Cuéntame qué haces a mano hoy y lo convertimos en un botón.": "I build macros and automations tailored to your process. Tell me what you do by hand today and we'll turn it into a single button.", "Macros y formularios": "Macros and forms", "UserForms de captura, reportes automáticos y validaciones en Excel.": "Data-entry UserForms, automated reports and validations in Excel.", "Apps web y Google Workspace": "Web apps and Google Workspace", "Sheets, Forms, Gmail y Drive conectados con Apps Script.": "Sheets, Forms, Gmail and Drive connected with Apps Script.", "Mejoras y soporte": "Improvements and support", "Optimizo o corrijo macros y archivos que ya tienes.": "I optimize or fix the macros and files you already have.", "Capacitación": "Training", "Clases para tu equipo, desde lo básico hasta proyectos reales.": "Classes for your team, from the basics to real-world projects.", "03 · Contacto": "03 · Contact", "Escríbeme": "Get in touch", "Para comprar un sistema, pedir un desarrollo o proponer el tema de un próximo video. Te respondemos por WhatsApp, estés donde estés.": "To buy a system, request a custom build or suggest a topic for an upcoming video. We reply on WhatsApp, wherever you are.", "Canal de YouTube": "YouTube channel", "CODE for FINANCES · tutoriales gratis": "CODE for FINANCES · free tutorials", "Nombre": "Name", "País": "Country", "Me interesa": "I'm interested in", "Comprar un sistema": "Buying a system", "Desarrollo a medida": "Custom development", "Otro": "Other", "Mensaje": "Message", "Enviar por WhatsApp": "Send via WhatsApp", "© 2026 Finance Systems Lab · Canal CODE for FINANCES (antes VBA for FINANCES)": "© 2026 Finance Systems Lab · CODE for FINANCES channel (formerly VBA for FINANCES)", "Desarrollo y operación de sistemas (DevOps)": "Systems development and operations (DevOps)", "Nuestros sistemas en cualquier dispositivo": "Our systems on any device", "Nuestros sistemas en cualquier dispositivo: Windows, Android, iOS y Web. Un solo sistema, todas tus plataformas.": "Our systems on any device: Windows, Android, iOS and Web. One system, all your platforms.", "Tipo de contenido": "Content type", "Catálogo de videos": "Video catalog", "Anterior": "Previous", "Siguiente": "Next", "Reproductor de video": "Video player", "Cerrar video": "Close video", "Video de YouTube": "YouTube video", "Ej.: Perú": "e.g. Spain", "Cuéntanos qué necesitas": "Tell us what you need", "Hola, me interesa el sistema: ": "Hi, I'm interested in the system: ", "Hola, soy ": "Hi, I'm ", ".\nMe interesa: ": ".\nI'm interested in: ", "Idioma": "Language", "Nuestros sistemas": "Our systems", "en cualquier dispositivo": "on any device", "Trabaja": "Work", "Accede": "Access", "Gestiona": "Manage", "Desde donde quieras": "From anywhere", "Tu sistema,": "Your system,", "siempre contigo": "always with you", "Celulares / tablets": "Phones / tablets", "Desde cualquier navegador": "From any browser", "Un solo sistema": "One system", "Todas tus plataformas": "All your platforms"};
+  var EN = {"Canal: CODE for FINANCES": "Channel: CODE for FINANCES", "Productos": "Products", "Tutoriales": "Tutorials", "A medida": "Custom", "Contacto": "Contact", "Suscríbete": "Subscribe", "Lenguajes": "Languages", "Bases de datos": "Databases", "Sistemas financieros": "Financial systems", "En Finance Systems Lab desarrollamos sistemas financieros para": "At Finance Systems Lab we build financial systems for", "cualquier modelo de negocio": "any business model", ". Somos expertos en analizar tu proceso manual y automatizarlo, con la tecnología justa para la etapa en la que está tu empresa.": ". We specialize in analyzing your manual processes and automating them, using the right technology for the stage your business is in.", "Si estás empezando": "If you're just starting", "Prototipos en VBA Excel y Google Sheets + Apps Script": "Prototypes in VBA Excel and Google Sheets + Apps Script", "Bajo costo y listos rápido. Ideales para pequeños negocios que necesitan orden desde el día uno.": "Low cost and quick to deploy. Ideal for small businesses that need order from day one.", "Si ya estás creciendo": "If you're already growing", "Sistemas robustos con bases de datos": "Robust database-driven systems", "Para medianas y grandes empresas, con lenguajes de alto nivel y a la medida de tu operación.": "For medium and large companies, built with high-level languages and tailored to your operations.", "Y en nuestro canal de YouTube": "And on our YouTube channel", "compartimos lo que sabemos de programación en VBA Excel con tutoriales": "we share our VBA Excel programming know-how through tutorials that are", "100% gratuitos": "100% free", "Ver productos": "View products", "Ver tutoriales": "View tutorials", "15,6 K": "15.6K", "suscriptores": "subscribers", "tutoriales": "tutorials", "países con clientes": "countries with clients", "01 · Catálogo": "01 · Catalog", "Explora lo que construimos": "Explore what we build", "Desliza, usa las flechas o toca una tarjeta. La del centro se reproduce aquí mismo.": "Swipe, use the arrows or tap a card. The one in the center plays right here.", "DEMO GRATIS": "FREE DEMO", "Demo gratis": "Free demo", "Producto": "Product", "Tutorial": "Tutorial", "Ver en YouTube": "Watch on YouTube", "Probar demo": "Try demo", "Lo quiero": "I want it", "Ver video": "Watch video", "Ver tutorial": "Watch tutorial", "Abrir en YouTube": "Open on YouTube", "Cargando…": "Loading…", "03 · A medida": "03 · Custom development", "¿Necesitas algo específico para tu empresa?": "Need something specific for your business?", "Desarrollo macros y automatizaciones a la medida de tu proceso. Cuéntame qué haces a mano hoy y lo convertimos en un botón.": "I build macros and automations tailored to your process. Tell me what you do by hand today and we'll turn it into a single button.", "Macros y formularios": "Macros and forms", "UserForms de captura, reportes automáticos y validaciones en Excel.": "Data-entry UserForms, automated reports and validations in Excel.", "Apps web y Google Workspace": "Web apps and Google Workspace", "Sheets, Forms, Gmail y Drive conectados con Apps Script.": "Sheets, Forms, Gmail and Drive connected with Apps Script.", "Mejoras y soporte": "Improvements and support", "Optimizo o corrijo macros y archivos que ya tienes.": "I optimize or fix the macros and files you already have.", "Capacitación": "Training", "Clases para tu equipo, desde lo básico hasta proyectos reales.": "Classes for your team, from the basics to real-world projects.", "04 · Contacto": "04 · Contact", "Escríbeme": "Get in touch", "Para comprar un sistema, pedir un desarrollo o proponer el tema de un próximo video. Te respondemos por WhatsApp, estés donde estés.": "To buy a system, request a custom build or suggest a topic for an upcoming video. We reply on WhatsApp, wherever you are.", "Canal de YouTube": "YouTube channel", "CODE for FINANCES · tutoriales gratis": "CODE for FINANCES · free tutorials", "Nombre": "Name", "País": "Country", "Me interesa": "I'm interested in", "Comprar un sistema": "Buying a system", "Desarrollo a medida": "Custom development", "Otro": "Other", "Mensaje": "Message", "Enviar por WhatsApp": "Send via WhatsApp", "© 2026 Finance Systems Lab · Canal CODE for FINANCES (antes VBA for FINANCES)": "© 2026 Finance Systems Lab · CODE for FINANCES channel (formerly VBA for FINANCES)", "Desarrollo y operación de sistemas (DevOps)": "Systems development and operations (DevOps)", "Nuestros sistemas en cualquier dispositivo": "Our systems on any device", "Nuestros sistemas en cualquier dispositivo: Windows, Android, iOS y Web. Un solo sistema, todas tus plataformas.": "Our systems on any device: Windows, Android, iOS and Web. One system, all your platforms.", "Tipo de contenido": "Content type", "Catálogo de videos": "Video catalog", "Anterior": "Previous", "Siguiente": "Next", "Reproductor de video": "Video player", "Cerrar video": "Close video", "Video de YouTube": "YouTube video", "Ej.: Perú": "e.g. Spain", "Cuéntanos qué necesitas": "Tell us what you need", "Hola, me interesa el sistema: ": "Hi, I'm interested in the system: ", "Hola, soy ": "Hi, I'm ", ".\nMe interesa: ": ".\nI'm interested in: ", "Idioma": "Language", "Nuestros sistemas": "Our systems", "en cualquier dispositivo": "on any device", "Trabaja": "Work", "Accede": "Access", "Gestiona": "Manage", "Desde donde quieras": "From anywhere", "Tu sistema,": "Your system,", "siempre contigo": "always with you", "Celulares / tablets": "Phones / tablets", "Desde cualquier navegador": "From any browser", "Un solo sistema": "One system", "Todas tus plataformas": "All your platforms", "Descargas": "Downloads", "02 · Descargas": "02 · Downloads", "Descarga nuestros sistemas": "Download our systems", "Archivos de Excel VBA listos para usar. Los gratuitos te llegan al correo al registrarte; los premium, apenas completes tu pago con PayPal.": "Ready-to-use Excel VBA files. Free ones are emailed to you when you sign up; premium ones, as soon as your PayPal payment goes through.", "Filtrar descargas": "Filter downloads", "Todos": "All", "Gratis": "Free", "Premium": "Premium", "GRATIS": "FREE", "PREMIUM": "PREMIUM", "Descargar gratis": "Free download", "Comprar": "Buy", "Muy pronto: estamos preparando nuestras descargas.": "Coming soon: we're preparing our downloads.", "No hay archivos en esta categoría por ahora.": "No files in this category yet.", "No pudimos cargar las descargas. Recarga la página o escríbenos por WhatsApp.": "We couldn't load the downloads. Reload the page or message us on WhatsApp.", "Cerrar": "Close", "Correo": "Email", "¿Ya estás suscrito al canal?": "Already subscribed to the channel?", "Suscríbete a CODE for FINANCES y recibe cada tutorial nuevo.": "Subscribe to CODE for FINANCES and get every new tutorial.", "Suscribirme": "Subscribe", "Acepto recibir el archivo y novedades de Finance Systems Lab en mi correo. Puedo darme de baja cuando quiera.": "I agree to receive the file and news from Finance Systems Lab by email. I can unsubscribe at any time.", "Enviarme el archivo": "Send me the file", "Total": "Total", "Pago seguro con PayPal o tarjeta. Al completar el pago te enviamos el archivo a tu correo.": "Secure payment with PayPal or card. Once your payment is complete, we'll email you the file.", "¡Listo!": "All set!", "Déjanos tus datos y te enviamos el archivo a tu correo al instante.": "Leave your details and we'll email you the file right away.", "Completa tus datos y paga con PayPal. El archivo te llega al correo apenas se confirme el pago.": "Fill in your details and pay with PayPal. The file reaches your inbox as soon as the payment is confirmed.", "Escribe tu nombre.": "Please enter your name.", "Escribe un correo válido.": "Please enter a valid email.", "Debes aceptar para continuar.": "Please accept to continue.", "Enviando…": "Sending…", "Confirmando tu pago…": "Confirming your payment…", "Cargando PayPal…": "Loading PayPal…", "Te enviamos el archivo a {email}. Si no lo ves en unos minutos, revisa la carpeta de spam o promociones.": "We sent the file to {email}. If you don't see it in a few minutes, check your spam or promotions folder.", "¡Gracias por tu compra! Te enviamos el archivo a {email}. Si no lo ves en unos minutos, revisa la carpeta de spam o promociones.": "Thanks for your purchase! We sent the file to {email}. If you don't see it in a few minutes, check your spam or promotions folder.", "Recibimos tu pago. Te enviaremos el archivo a {email} en las próximas horas.": "We received your payment. We'll email the file to {email} within the next few hours.", "No pudimos confirmar tu compra. Si PayPal te cobró, escríbenos por WhatsApp con tu número de orden: ": "We couldn't confirm your purchase. If PayPal charged you, message us on WhatsApp with your order number: ", "PayPal no está disponible en este momento. Intenta de nuevo o escríbenos por WhatsApp.": "PayPal isn't available right now. Try again or message us on WhatsApp.", "Ya te enviamos este archivo hace unos minutos. Revisa tu correo y la carpeta de spam.": "We already sent you this file a few minutes ago. Check your inbox and spam folder.", "Hoy recibimos muchas descargas. Intenta de nuevo mañana o escríbenos por WhatsApp.": "We've had a lot of downloads today. Try again tomorrow or message us on WhatsApp.", "El pago no se pudo confirmar. No se te cobró nada; intenta de nuevo.": "The payment couldn't be confirmed. You weren't charged; please try again.", "Algo salió mal. Intenta de nuevo o escríbenos por WhatsApp.": "Something went wrong. Try again or message us on WhatsApp.", "No pudimos conectar. Intenta de nuevo en un momento.": "We couldn't connect. Please try again in a moment."};
   var META = { es: { title: document.title, desc: (document.querySelector('meta[name="description"]') || {}).content },
                en: { title: "Finance Systems Lab \u00b7 Financial systems in Excel VBA and Apps Script", desc: "Finance Systems Lab and its CODE for FINANCES channel: financial, inventory and management systems in Excel VBA, Google Sheets and Apps Script." } };
   var q = new URLSearchParams(location.search).get("lang");
@@ -523,6 +655,180 @@ const WHATSAPP = "59174124718"; // código de país + número, sin + ni espacios
   build();
   requestAnimationFrame(moveInd);
   if (document.fonts) document.fonts.ready.then(moveInd);
+})();
+</script>
+<script>
+// =============== DESCARGAS (lee los productos de tu Google Sheets) ===============
+// Pega aquí la URL de tu Apps Script (termina en /exec):
+const API_URL = "https://script.google.com/macros/s/AKfycbwtwScinwdbm1cD4xu3nnr9nkGab_h4jns9LpSW_ej3CtZpx8iREHce4XGBAirfnP0I/exec";
+// ==================================================================================
+(function () {
+  const $ = id => document.getElementById(id);
+  const grid = $("dl-grid"), note = $("dl-note"), dlg = $("dl-modal"), form = $("dl-form");
+  const ready = /^https:\/\/script\.google(usercontent)?\.com\//.test(API_URL);
+  let products = [], filter = "all", ppCfg = null, ppLoading = null, current = null, subClicked = false;
+
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const L = (p, k) => (window.LANG === "en" && p[k + "_en"]) ? p[k + "_en"] : p[k + "_es"];
+  const ytId = u => { const m = String(u || "").match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/); return m ? m[1] : null; };
+  const money = n => "US$ " + Number(n).toFixed(2).replace(/\.00$/, "");
+  const api = (action, data) => fetch(API_URL, {
+    method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(Object.assign({ action: action }, data))
+  }).then(r => r.json());
+  const PH = '<div class="dl-ph" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path></svg></div>';
+
+  function showNote(msg) { grid.innerHTML = ""; note.hidden = false; note.textContent = msg; }
+
+  function render() {
+    if (!ready) return showNote(T("Muy pronto: estamos preparando nuestras descargas."));
+    const list = products.filter(p => filter === "all" || p.type === filter);
+    if (!list.length) return showNote(T("No hay archivos en esta categoría por ahora."));
+    note.hidden = true;
+    grid.innerHTML = list.map(p => {
+      const free = p.type === "free", vid = ytId(p.video);
+      return '<article class="dl-card"><div class="dl-thumb">' +
+        (vid ? '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg">' : PH) +
+        '<span class="dl-badge ' + (free ? "free" : "paid") + '">' + T(free ? "GRATIS" : "PREMIUM") + '</span></div>' +
+        '<div class="dl-body"><h3>' + esc(L(p, "name")) + '</h3><p>' + esc(L(p, "desc")) + '</p>' +
+        '<div class="dl-foot"><span class="dl-price' + (free ? " free" : "") + '">' + (free ? T("Gratis") : money(p.price)) + '</span>' +
+        '<span class="dl-acts">' + (vid ? '<a class="dl-link" href="https://www.youtube.com/watch?v=' + vid + '" target="_blank" rel="noopener">' + T("Ver video") + '</a>' : "") +
+        '<button type="button" class="dl-btn' + (free ? "" : " paid") + '" data-id="' + esc(p.id) + '">' + T(free ? "Descargar gratis" : "Comprar") + '</button></span></div></div></article>';
+    }).join("");
+  }
+
+  function load() {
+    if (!ready) return render();
+    grid.innerHTML = '<div class="dl-card dl-skel"></div>'.repeat(3);
+    fetch(API_URL + "?action=products").then(r => r.json()).then(d => {
+      if (!d.ok) throw new Error("api");
+      products = d.products || []; ppCfg = d.paypal || null; render();
+    }).catch(() => showNote(T("No pudimos cargar las descargas. Recarga la página o escríbenos por WhatsApp.")));
+  }
+
+  document.querySelectorAll(".dl-filters button").forEach(b => b.addEventListener("click", () => {
+    filter = b.dataset.f;
+    document.querySelectorAll(".dl-filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    render();
+  }));
+  grid.addEventListener("click", e => {
+    const b = e.target.closest("button[data-id]");
+    if (b) open(products.find(p => p.id === b.dataset.id));
+  });
+
+  // ---------- Ventana de descarga / compra ----------
+  function setErr(msg) { const el = $("dl-err"); el.textContent = msg || ""; el.hidden = !msg; }
+  function busy(on, msg) { $("dl-busy").hidden = !on; if (msg) $("dl-busy-t").textContent = msg; }
+  function payload() {
+    return { productId: current.id, name: $("dl-name").value, email: $("dl-email").value, country: $("dl-country").value,
+      consent: $("dl-consent").checked, subscribed: subClicked, lang: window.LANG || "es", website: $("dl-web").value };
+  }
+  function validate() {
+    if (!$("dl-name").value.trim()) { setErr(T("Escribe tu nombre.")); $("dl-name").focus(); return false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("dl-email").value.trim())) { setErr(T("Escribe un correo válido.")); $("dl-email").focus(); return false; }
+    if (!$("dl-consent").checked) { setErr(T("Debes aceptar para continuar.")); $("dl-consent").focus(); return false; }
+    setErr(""); return true;
+  }
+  const ERR = {
+    invalid: "Escribe un correo válido.", consent: "Debes aceptar para continuar.",
+    wait: "Ya te enviamos este archivo hace unos minutos. Revisa tu correo y la carpeta de spam.",
+    quota: "Hoy recibimos muchas descargas. Intenta de nuevo mañana o escríbenos por WhatsApp.",
+    payment: "El pago no se pudo confirmar. No se te cobró nada; intenta de nuevo."
+  };
+  const errMsg = code => T(ERR[code] || "Algo salió mal. Intenta de nuevo o escríbenos por WhatsApp.");
+
+  function fillTexts() {
+    if (!current) return;
+    const free = current.type === "free";
+    const badge = $("dl-m-badge");
+    badge.textContent = T(free ? "GRATIS" : "PREMIUM"); badge.className = "dl-badge " + (free ? "free" : "paid");
+    $("dl-m-title").textContent = L(current, "name");
+    $("dl-m-sub").textContent = T(free ? "Déjanos tus datos y te enviamos el archivo a tu correo al instante."
+      : "Completa tus datos y paga con PayPal. El archivo te llega al correo apenas se confirme el pago.");
+    $("dl-m-price").textContent = money(current.price);
+  }
+
+  function open(p) {
+    if (!p) return;
+    current = p; const free = p.type === "free";
+    $("dl-main").hidden = false; $("dl-done").hidden = true; busy(false); setErr("");
+    $("dl-free-actions").hidden = !free; $("dl-paid-actions").hidden = free;
+    fillTexts();
+    dlg.showModal();
+    if (!free) renderPayPal();
+    if (window.gtag) gtag("event", free ? "download_open" : "purchase_open", { item_id: p.id });
+  }
+  function done(kind) {
+    const email = $("dl-email").value.trim();
+    const msg = kind === "free" ? "Te enviamos el archivo a {email}. Si no lo ves en unos minutos, revisa la carpeta de spam o promociones."
+      : kind === "paid" ? "¡Gracias por tu compra! Te enviamos el archivo a {email}. Si no lo ves en unos minutos, revisa la carpeta de spam o promociones."
+      : "Recibimos tu pago. Te enviaremos el archivo a {email} en las próximas horas.";
+    $("dl-done-p").textContent = T(msg).replace("{email}", email);
+    $("dl-main").hidden = true; $("dl-done").hidden = false; busy(false);
+  }
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!current || current.type !== "free" || !validate()) return;
+    const btn = $("dl-submit"); btn.disabled = true; btn.textContent = T("Enviando…");
+    api("register", payload()).then(d => {
+      if (d.ok) { done("free"); if (window.gtag) gtag("event", "download_free", { item_id: current.id }); }
+      else setErr(errMsg(d.error));
+    }).catch(() => setErr(T("No pudimos conectar. Intenta de nuevo en un momento.")))
+      .finally(() => { btn.disabled = false; btn.textContent = T("Enviarme el archivo"); });
+  });
+
+  // ---------- PayPal ----------
+  function loadPayPal() {
+    if (ppLoading) return ppLoading;
+    ppLoading = new Promise((res, rej) => {
+      if (!ppCfg || !ppCfg.clientId) return rej(new Error("no-config"));
+      const sc = document.createElement("script");
+      sc.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(ppCfg.clientId) + "&currency=USD&intent=capture&components=buttons";
+      sc.onload = res; sc.onerror = rej; document.head.appendChild(sc);
+    });
+    ppLoading.catch(() => { ppLoading = null; });
+    return ppLoading;
+  }
+  const ppDown = () => setErr(T("PayPal no está disponible en este momento. Intenta de nuevo o escríbenos por WhatsApp."));
+  function renderPayPal() {
+    const box = $("dl-pp");
+    box.innerHTML = '<p class="dl-small">' + T("Cargando PayPal…") + "</p>";
+    loadPayPal().then(() => {
+      box.innerHTML = "";
+      window.paypal.Buttons({
+        style: { layout: "vertical", color: "gold", shape: "rect", label: "pay", height: 46 },
+        onClick: (data, actions) => validate() ? actions.resolve() : actions.reject(),
+        createOrder: () => api("createOrder", { productId: current.id }).then(d => {
+          if (!d.ok) throw new Error(d.error || "order"); return d.id;
+        }),
+        onApprove: data => {
+          busy(true, T("Confirmando tu pago…"));
+          return api("capture", Object.assign(payload(), { orderID: data.orderID })).then(d => {
+            if (d.ok) { done(d.delivered ? "paid" : "pending"); if (window.gtag) gtag("event", "purchase", { item_id: current.id, value: current.price, currency: "USD" }); }
+            else { busy(false); setErr(errMsg(d.error)); }
+          }).catch(() => {
+            busy(false);
+            setErr(T("No pudimos confirmar tu compra. Si PayPal te cobró, escríbenos por WhatsApp con tu número de orden: ") + data.orderID);
+          });
+        },
+        onError: ppDown
+      }).render("#dl-pp");
+    }).catch(() => { box.innerHTML = ""; ppDown(); });
+  }
+
+  // ---------- Cerrar, suscribirse, idioma ----------
+  $("dl-subscribe").addEventListener("click", () => {
+    subClicked = true; $("dl-subscribe").classList.add("done");
+    if (window.gtag) gtag("event", "subscribe_click", { location: "downloads" });
+  });
+  ["dl-name", "dl-email", "dl-consent"].forEach(id => $(id).addEventListener("input", () => setErr("")));
+  $("dl-close").addEventListener("click", () => dlg.close());
+  $("dl-done-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  document.addEventListener("langchange", () => { render(); fillTexts(); });
+
+  load();
 })();
 </script>
 </body>
